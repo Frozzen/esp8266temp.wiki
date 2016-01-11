@@ -1,0 +1,29 @@
+Welcome to the esp8266temp wiki!
+
+= настройка связи RPI =
+
+ 11  GPIO0   SIM900-PWERKEY  Powering-on key via software
+ 12  GPIO1   SIM900-RST  Resetting key via software
+
+== запуск модема с GPIO ==
+
+<source >
+import RPi.GPIO as GPIO
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(11, GPIO.OUT)
+GPIO.output(11, GPIO.HIHG)
+GPIO.setup(12, GPIO.OUT)
+GPIO.output(12, GPIO.HIHG)
+</source>
+
+== настройка соединения ==
+
+http://robocraft.ru/blog/electronics/3131.html
+
+http://www.sakis3g.com/
+
+http://mintakaconciencia.net/squares/umtskeeper/
+
+ $ mkdir ~/3g
+ $ cd 3g/
+ $ wget http://sourceforge.net/projects/vim-n4n0/files/sakis3g.tar.gz
