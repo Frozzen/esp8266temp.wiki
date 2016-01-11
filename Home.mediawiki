@@ -8,6 +8,12 @@ Welcome to the esp8266temp wiki!
  11  GPI17   SIM900-PWERKEY  Powering-on key via software
  12  GPI18   SIM900-RST  Resetting key via software
 
+== gpio ==
+    http://geektimes.ru/post/255050/
+    
+    rpio-curses
+    
+
 <source >
 import RPi.GPIO as GPIO
 GPIO.setmode(GPIO.BCM)
