@@ -2,18 +2,19 @@ Welcome to the esp8266temp wiki!
 
 = настройка связи RPI =
 
- 11  GPIO0   SIM900-PWERKEY  Powering-on key via software
- 12  GPIO1   SIM900-RST  Resetting key via software
 
 == запуск модема с GPIO ==
+
+ 11  GPI17   SIM900-PWERKEY  Powering-on key via software
+ 12  GPI18   SIM900-RST  Resetting key via software
 
 <source >
 import RPi.GPIO as GPIO
 GPIO.setmode(GPIO.BCM)
-GPIO.setup(11, GPIO.OUT)
-GPIO.output(11, GPIO.HIHG)
-GPIO.setup(12, GPIO.OUT)
-GPIO.output(12, GPIO.HIHG)
+GPIO.setup(17, GPIO.OUT)
+GPIO.setup(18, GPIO.OUT)
+GPIO.output(17, GPIO.LOW)
+GPIO.output(18, GPIO.LOW)
 </source>
 
 == настройка соединения ==
