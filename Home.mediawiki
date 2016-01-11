@@ -26,3 +26,9 @@ http://mintakaconciencia.net/squares/umtskeeper/
  $ mkdir ~/3g
  $ cd 3g/
  $ wget http://sourceforge.net/projects/vim-n4n0/files/sakis3g.tar.gz
+
+= получение температуры =
+
+http://www.reuk.co.uk/DS18B20-Temperature-Sensor-with-Raspberry-Pi.htm
+
+https://learn.adafruit.com/downloads/pdf/adafruits-raspberry-pi-lesson-11-ds18b20-temperature-sensing.pdf
