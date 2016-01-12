@@ -39,17 +39,13 @@ https://learn.adafruit.com/downloads/pdf/setting-up-a-raspberry-pi-as-a-wifi-acc
 
 http://sirlagz.net/2012/08/09/how-to-use-the-raspberry-pi-as-a-wireless-access-pointrouter-part-1/
 
- sudo apt-get install hostapd isc-dhcp-server
+http://blog.bokhorst.eu/3395/computers-and-internet/asrock-ion-330ht-as-wireless-access-point/
 
-/etc/default/isc-dhcp-server:
+ sudo apt-get install hostapd dnsmasq
+/etc/dnsmasq.conf:
 <pre>
-subnet 172.20.1.0 netmask 255.255.255.0 {
-  range 172.20.1.20 172.20.1.128;
-  option broadcast-address 172.20.1.255;
-  option router 192.168.1.1;
-  option domain-name "youtok-home-iot";
-  option domain-name-servers 172.20.1.1, 8.8.8.8, 8.8.4.4;
-}
+interface=wlan0
+dhcp-range=192.168.0.2,192.168.0.127,12h
 </pre>
 
 /etc/network/interfaces:
