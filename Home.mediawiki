@@ -19,7 +19,7 @@ Welcome to the esp8266temp wiki!
 
 == настройка соединения ==
 
-=== 3G connect ===
+=== connect to 3G ===
 через pppd и wvdial (MTS) не пошло. 
 
 Этот вариант заработал.
