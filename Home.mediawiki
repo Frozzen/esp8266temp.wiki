@@ -61,11 +61,13 @@ iface wlan0 inet static
 up iptables-restore < /etc/iptables.ipv4.nat
 </pre>
 
+https://www.raspberrypi.org/forums/viewtopic.php?t=25921
 /etc/hostapd/hostapd.conf:
 <pre>
-driver=nl800211  
+interface=wlan0
+driver=nl80211  
 ssid=Youtok-***
-gnore_broadcast_ssid=1
+ignore_broadcast_ssid=1
 hw_mode=g
 channel=6
 macaddr_acl=0
@@ -83,6 +85,8 @@ sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 sudo iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
 sudo iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT
 sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
+
+sudo hostapd -dd /etc/hostapd/hostapd.conf 
 </pre>
 = получение температуры =
 
