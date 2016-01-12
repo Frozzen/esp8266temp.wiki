@@ -81,6 +81,19 @@ sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
 
 sudo hostapd -dd /etc/hostapd/hostapd.conf 
 </pre>
+
+== server mqtt ==
+установка сервера
+https://www.raspberrypi.org/forums/viewtopic.php?f=28&t=97422
+<pre>
+wget http://repo.mosquitto.org/debian/mosquitto-repo.gpg.key
+sudo apt-key add mosquitto-repo.gpg.key
+rm mosquitto-repo.gpg.key
+cd /etc/apt/sources.list.d/
+sudo wget http://repo.mosquitto.org/debian/mosquitto-wheezy.list
+sudo apt-get update
+sudo apt-get install mosquitto mosquitto-clients
+</pre>
 = получение температуры =
 
 http://www.reuk.co.uk/DS18B20-Temperature-Sensor-with-Raspberry-Pi.htm
