@@ -1,14 +1,16 @@
 Welcome to the esp8266temp wiki!
 
 = настройка связи RPI =
-
+Будем использовать rpi как локальный роутер и носитель mqtt сервера.
 
 == запуск модема с GPIO ==
 
  11  GPI17   SIM900-PWERKEY  Powering-on key via software
  12  GPI18   SIM900-RST  Resetting key via software
 
-Взято из http://geektimes.ru/post/255050/
+Функции из описания http://wiki.iteadstudio.com/RPI_SIM900_GSM/GPRS_ADD-ON_V1.0 выводы указаны неправильно.
+
+Управление взято из http://geektimes.ru/post/255050/
     
 Прога для ручной работы с GPIO
     rpio-curses
@@ -16,6 +18,10 @@ Welcome to the esp8266temp wiki!
     sudo python modem.py
 
 == настройка соединения ==
+
+через pppd и wvdial (MTS) не пошло. 
+
+Этот вариант заработал.
 
 http://robocraft.ru/blog/electronics/3131.html
 
@@ -27,12 +33,48 @@ http://mintakaconciencia.net/squares/umtskeeper/
  $ cd 3g/
  $ wget http://sourceforge.net/projects/vim-n4n0/files/sakis3g.tar.gz
 
+https://learn.adafruit.com/downloads/pdf/setting-up-a-raspberry-pi-as-a-wifi-access-point.pdf
+
+ sudo apt-get install hostapd isc-dhcp-server
+
+/etc/default/isc-dhcp-server:
+<pre>
+subnet 172.20.1.0 netmask 255.255.255.0 {
+  range 172.20.1.20 172.20.1.128;
+  option broadcast-address 172.20.1.255;
+  option router 192.168.1.1;
+  option domain-name "youtok-home-iot";
+  option domain-name-servers 172.20.1.1, 8.8.8.8, 8.8.4.4;
+}
+</pre>
+
+/etc/network/interfaces:
+<pre>
+allow-hotplug wlan0
+iface wlan0 inet static
+        address 172.20.1.1
+        netmask 255.255.255.0
+</pre>
+
+/etc/hostapd/hostapd.conf:
+<pre>
+driver=nl800211  
+ssid=Youtok-***
+hw_mode=g
+channel=6
+macaddr_acl=0
+auth_algs=1  
+ignore_broadcast_ssid=0
+wpa=2
+wpa_passphrase=******
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=TKIP
+rsn_pairwise=CCMP
+</pre>
 = получение температуры =
 
 http://www.reuk.co.uk/DS18B20-Temperature-Sensor-with-Raspberry-Pi.htm
 
 https://learn.adafruit.com/downloads/pdf/adafruits-raspberry-pi-lesson-11-ds18b20-temperature-sensing.pdf
-
-https://www.mkompf.com/weather/pionewiremini.html
 
 https://www.mkompf.com/weather/pionewiremini.html
