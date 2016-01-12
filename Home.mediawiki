@@ -26,13 +26,7 @@ Welcome to the esp8266temp wiki!
 
 http://robocraft.ru/blog/electronics/3131.html
 
-http://www.sakis3g.com/
-
 http://mintakaconciencia.net/squares/umtskeeper/
-
- $ mkdir ~/3g
- $ cd 3g/
- $ wget http://sourceforge.net/projects/vim-n4n0/files/sakis3g.tar.gz
 
 === WiFi access point ===
 https://learn.adafruit.com/downloads/pdf/setting-up-a-raspberry-pi-as-a-wifi-access-point.pdf
