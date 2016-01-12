@@ -19,6 +19,7 @@ Welcome to the esp8266temp wiki!
 
 == настройка соединения ==
 
+=== 3G connect ===
 через pppd и wvdial (MTS) не пошло. 
 
 Этот вариант заработал.
@@ -33,7 +34,10 @@ http://mintakaconciencia.net/squares/umtskeeper/
  $ cd 3g/
  $ wget http://sourceforge.net/projects/vim-n4n0/files/sakis3g.tar.gz
 
+=== WiFi access point ===
 https://learn.adafruit.com/downloads/pdf/setting-up-a-raspberry-pi-as-a-wifi-access-point.pdf
+
+http://sirlagz.net/2012/08/09/how-to-use-the-raspberry-pi-as-a-wireless-access-pointrouter-part-1/
 
  sudo apt-get install hostapd isc-dhcp-server
 
@@ -54,12 +58,14 @@ allow-hotplug wlan0
 iface wlan0 inet static
         address 172.20.1.1
         netmask 255.255.255.0
+up iptables-restore < /etc/iptables.ipv4.nat
 </pre>
 
 /etc/hostapd/hostapd.conf:
 <pre>
 driver=nl800211  
 ssid=Youtok-***
+gnore_broadcast_ssid=1
 hw_mode=g
 channel=6
 macaddr_acl=0
@@ -70,6 +76,13 @@ wpa_passphrase=******
 wpa_key_mgmt=WPA-PSK
 wpa_pairwise=TKIP
 rsn_pairwise=CCMP
+</pre>
+
+<pre>
+sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+sudo iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+sudo iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT
+sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
 </pre>
 = получение температуры =
 
