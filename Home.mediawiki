@@ -1,6 +1,9 @@
 Welcome to the esp8266temp wiki!
 
 = RPI readonly root =
+ tmpfs           /tmp            tmpfs   defaults,size=30M    0       0
+
+https://k3a.me/how-to-make-raspberrypi-truly-read-only-reliable-and-trouble-free/
 https://hallard.me/raspberry-pi-read-only/
 
 = настройка связи RPI =
