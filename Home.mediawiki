@@ -1,5 +1,8 @@
 Welcome to the esp8266temp wiki!
 
+= RPI readonly root =
+https://hallard.me/raspberry-pi-read-only/
+
 = настройка связи RPI =
 Будем использовать rpi как локальный роутер и носитель mqtt сервера.
 
