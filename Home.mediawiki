@@ -109,6 +109,10 @@ sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
 sudo hostapd -dd /etc/hostapd/hostapd.conf 
 </pre>
 
+/etc/ntp.conf:
+ server 127.127.1.0
+ fudge 127.127.1.0 stratum 10
+
 == server mqtt ==
 установка сервера
 https://www.raspberrypi.org/forums/viewtopic.php?f=28&t=97422
