@@ -72,6 +72,7 @@ up iptables-restore < /etc/iptables.ipv4.nat
 </pre>
 
 https://www.raspberrypi.org/forums/viewtopic.php?t=25921
+
 /etc/hostapd/hostapd.conf:
 <pre>
 interface=wlan0
