@@ -93,6 +93,10 @@ wpa_key_mgmt=WPA-PSK
 wpa_pairwise=TKIP
 rsn_pairwise=CCMP
 </pre>
+/etc/default/hostapd:
+<pre>
+DAEMON_CONF="/etc/hostapd/hostapd.conf"
+</pre>
 
 <pre>
 sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
