@@ -1,6 +1,9 @@
 Вся система управляется через WiFi - 3G роутер с mqtt и скриптами на борту
 
 = RPI readonly root =
+
+для обеспечение надежности.
+
  tmpfs           /tmp            tmpfs   defaults,size=30M    0       0
 
 http://robocraft.ru/blog/3130.html
@@ -12,7 +15,7 @@ https://hallard.me/raspberry-pi-read-only/
 = настройка связи RPI =
 Будем использовать rpi как локальный роутер и носитель mqtt сервера.
 
-== управление модема через GPIO ==
+== управление модемом через GPIO ==
 
  11  GPI17   SIM900-PWERKEY  Powering-on key via software
  12  GPI18   SIM900-RST  Resetting key via software
@@ -49,9 +52,11 @@ http://mintakaconciencia.net/squares/umtskeeper/
  nameserver 217.8.237.53
  nameserver 217.8.237.61
 
- # ./umtskeeper --sakisoperators "USBINTERFACE='0' OTHER='USBMODEM' USBMODEM='12d1:1506' APN='CUSTOM_APN' CUSTOM_APN='internet.mts.ru' SIM_PIN='0000' APN_USER='mts' APN_PASS='mts'" --sakisswitches "--sudo --console" --devicename 'Huawei' --log --silent --nat 'no'
+ # ./umtskeeper --sakisoperators "OTHER='CUSTOM_TTY' CUSTOM_TTY='/dev/ttyAMA0' APN='CUSTOM_APN' CUSTOM_APN='internet.mts.ru'" --sakisswitches "--sudo --console" --log --silent 
 
 == WiFi access point ==
+
+Конфигурируем из платы точку доступа.
 
 https://learn.adafruit.com/downloads/pdf/setting-up-a-raspberry-pi-as-a-wifi-access-point.pdf
 
@@ -82,12 +87,11 @@ https://www.raspberrypi.org/forums/viewtopic.php?t=25921
 interface=wlan0
 driver=nl80211  
 ssid=Youtok-***
-ignore_broadcast_ssid=1
+ignore_broadcast_ssid=2
 hw_mode=g
 channel=6
 macaddr_acl=0
 auth_algs=1  
-ignore_broadcast_ssid=0
 wpa=2
 wpa_passphrase=******
 wpa_key_mgmt=WPA-PSK
@@ -115,7 +119,8 @@ sudo hostapd -dd /etc/hostapd/hostapd.conf
  fudge 127.127.1.0 stratum 10
 
 = server mqtt =
-установка сервера
+установка сервера. с управление будет идти через него.
+
 https://www.raspberrypi.org/forums/viewtopic.php?f=28&t=97422
 <pre>
 wget http://repo.mosquitto.org/debian/mosquitto-repo.gpg.key
