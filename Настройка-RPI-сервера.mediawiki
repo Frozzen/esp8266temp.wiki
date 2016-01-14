@@ -12,7 +12,7 @@ https://hallard.me/raspberry-pi-read-only/
 = настройка связи RPI =
 Будем использовать rpi как локальный роутер и носитель mqtt сервера.
 
-== запуск модема с GPIO ==
+== управление модема через GPIO ==
 
  11  GPI17   SIM900-PWERKEY  Powering-on key via software
  12  GPI18   SIM900-RST  Resetting key via software
@@ -26,9 +26,8 @@ https://hallard.me/raspberry-pi-read-only/
 запуск или рестарт модема:
     sudo python modem.py
 
-== настройка соединения ==
+== настройка 3G соединения ==
 
-=== connect to 3G ===
 через pppd и wvdial (MTS) не пошло. 
 
 Этот вариант заработал.
@@ -51,7 +50,9 @@ http://mintakaconciencia.net/squares/umtskeeper/
  nameserver 217.8.237.61
 
  # ./umtskeeper --sakisoperators "USBINTERFACE='0' OTHER='USBMODEM' USBMODEM='12d1:1506' APN='CUSTOM_APN' CUSTOM_APN='internet.mts.ru' SIM_PIN='0000' APN_USER='mts' APN_PASS='mts'" --sakisswitches "--sudo --console" --devicename 'Huawei' --log --silent --nat 'no'
-=== WiFi access point ===
+
+== WiFi access point ==
+
 https://learn.adafruit.com/downloads/pdf/setting-up-a-raspberry-pi-as-a-wifi-access-point.pdf
 
 http://sirlagz.net/2012/08/09/how-to-use-the-raspberry-pi-as-a-wireless-access-pointrouter-part-1/
@@ -113,7 +114,7 @@ sudo hostapd -dd /etc/hostapd/hostapd.conf
  server 127.127.1.0
  fudge 127.127.1.0 stratum 10
 
-== server mqtt ==
+= server mqtt =
 установка сервера
 https://www.raspberrypi.org/forums/viewtopic.php?f=28&t=97422
 <pre>
