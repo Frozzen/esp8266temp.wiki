@@ -29,6 +29,13 @@ https://hallard.me/raspberry-pi-read-only/
 запуск или рестарт модема:
     sudo python modem.py
 
+Читаем состояние модема:
+
+[http://www.hughes.com/AT_Command_Reference.html#AT_plusCREG список команд модема]
+
+sudo apt-get install python-serial http://pyserial.readthedocs.org/en/latest/shortintro.html
+ python modem.py --check
+
 == настройка 3G соединения ==
 
 через pppd и wvdial (MTS) не пошло. 
