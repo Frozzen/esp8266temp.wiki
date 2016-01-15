@@ -59,7 +59,7 @@ http://mintakaconciencia.net/squares/umtskeeper/
  nameserver 217.8.237.53
  nameserver 217.8.237.61
 
- # ./umtskeeper --sakisoperators "OTHER='CUSTOM_TTY' CUSTOM_TTY='/dev/ttyAMA0' APN='CUSTOM_APN' CUSTOM_APN='internet.mts.ru'" --sakisswitches "--sudo --console" --log --silent 
+ # ./umtskeeper --sakisoperators "OTHER='CUSTOM_TTY' CUSTOM_TTY='/dev/ttyAMA0' APN='CUSTOM_APN' CUSTOM_APN='internet.mts.ru'  APN_USER='mts' APN_PASS='mts'" --sakisswitches "--sudo --console" --log --silent 
 
 == WiFi access point ==
 
