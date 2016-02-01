@@ -36,6 +36,7 @@ https://hallard.me/raspberry-pi-read-only/
 sudo apt-get install python-serial http://pyserial.readthedocs.org/en/latest/shortintro.html
  python modem.py --check
 
+https://garretlabs.wordpress.com/2014/06/05/raspberry-and-the-remote-controlled-relay-a-low-level-approach-a-k-a-at-modem-commands-the-usual-suspects/ фишки управления GSM ADDON
 == настройка 3G соединения ==
 
 через pppd и wvdial (MTS) не пошло. 
