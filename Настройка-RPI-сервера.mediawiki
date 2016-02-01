@@ -37,6 +37,10 @@ sudo apt-get install python-serial http://pyserial.readthedocs.org/en/latest/sho
  python modem.py --check
 
 https://garretlabs.wordpress.com/2014/06/05/raspberry-and-the-remote-controlled-relay-a-low-level-approach-a-k-a-at-modem-commands-the-usual-suspects/ фишки управления GSM ADDON
+
+
+http://stackoverflow.com/questions/25301229/raspberry-pi-sim900-default-internet-access
+
 == настройка 3G соединения ==
 
 через pppd и wvdial (MTS) не пошло. 
