@@ -33,6 +33,9 @@ https://hallard.me/raspberry-pi-read-only/
 
 [http://www.hughes.com/AT_Command_Reference.html#AT_plusCREG список команд модема]
 
+Изучаем проблемы модема
+
+ AT +CMEE=2
  AT +CSMS=?
  +CMS ERROR: SIM not inserted
 
