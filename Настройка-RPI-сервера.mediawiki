@@ -114,7 +114,7 @@ rsn_pairwise=CCMP
 <pre>
 DAEMON_CONF="/etc/hostapd/hostapd.conf"
 </pre>
-
+NAT неправильный не позволяет соединиться с eth0 а дает только с wlan0
 <pre>
 sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 sudo iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
@@ -143,3 +143,19 @@ sudo wget http://repo.mosquitto.org/debian/mosquitto-wheezy.list
 sudo apt-get update
 sudo apt-get install mosquitto mosquitto-clients
 </pre>
+
+= Устанавливаем сервера TFTP =
+
+http://habrahabr.ru/company/serverclub/blog/250549/
+ apt-get install tftpd-hpa
+приведем конфиг /etc/default/tftpd-hpa к виду
+<pre>
+TFTP_USERNAME="tftp"
+TFTP_DIRECTORY="/srv/tftp" #пусть к корню tftp
+TFTP_ADDRESS="0.0.0.0:69"
+TFTP_OPTIONS="--secure  -l -v -m /etc/tftpd.remap" #файл для замены слешей в путях с windows style на linux styl
+</pre>
+и поместим в /etc/tftpd.remap вот такую строку
+ rg \\ /
+
+== Syslinux ==
