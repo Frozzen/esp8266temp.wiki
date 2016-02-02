@@ -33,6 +33,10 @@ https://hallard.me/raspberry-pi-read-only/
 
 [http://www.hughes.com/AT_Command_Reference.html#AT_plusCREG список команд модема]
 
+ AT +CSMS=?
+ +CMS ERROR: SIM not inserted
+
+
 sudo apt-get install python-serial http://pyserial.readthedocs.org/en/latest/shortintro.html
  python modem.py --check
 
