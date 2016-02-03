@@ -38,13 +38,16 @@ https://hallard.me/raspberry-pi-read-only/
  AT +CMEE=2
  AT +CSMS=?
  +CMS ERROR: SIM not inserted
+ AT+CPAS  - состояние (0 – готов к работе, 2 – неизвестно, 3 – входящий звонок, 4 – голосовое соединение).
+ AT+COPS? - информация об операторе
+
+http://www.poprobot.ru/home/gsm900-arduino GSM модуль SIM900A. Прошивка и использование
 
 
-sudo apt-get install python-serial http://pyserial.readthedocs.org/en/latest/shortintro.html
+ sudo apt-get install python-serial http://pyserial.readthedocs.org/en/latest/shortintro.html
  python modem.py --check
 
 https://garretlabs.wordpress.com/2014/06/05/raspberry-and-the-remote-controlled-relay-a-low-level-approach-a-k-a-at-modem-commands-the-usual-suspects/ фишки управления GSM ADDON
-
 
 http://stackoverflow.com/questions/25301229/raspberry-pi-sim900-default-internet-access
 
