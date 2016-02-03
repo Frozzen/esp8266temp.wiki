@@ -43,6 +43,7 @@ https://hallard.me/raspberry-pi-read-only/
 
 http://www.poprobot.ru/home/gsm900-arduino GSM модуль SIM900A. Прошивка и использование
 
+http://alex-exe.ru/radio/wireless/gsm-sim900-firmwar-all-in-one/ расширенная прошивка
 
  sudo apt-get install python-serial http://pyserial.readthedocs.org/en/latest/shortintro.html
  python modem.py --check
